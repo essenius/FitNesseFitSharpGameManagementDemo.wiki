@@ -87,23 +87,46 @@ Now we have the basic player management structure in place, let’s update the f
 
 Go back to ```PlayerManagementDriver``` and change it to look as follows (changed lines in bold italics):
 
-```c#
-using GameManagement;
+<pre>
+<b><i>using GameManagement;</i></b>
 
 namespace GameManagementFixtures
 {
     public class PlayerManagementDriver
     {
-        private static readonly PlayerCollection Players = new PlayerCollection();
+        <b><i>private static readonly PlayerCollection Players = new PlayerCollection();
 
-        public static bool AddPlayerWithSkill(string playerName, string skillLevel)
+        <b>public static bool AddPlayerWithSkill(string playerName, string skillLevel)</b>
         {
             var player = new Player(playerName,skillLevel);
             return Players.Add(player);
         }
 
-_**        public static int PlayerCount() => Players.Count;**_
-        public static string PlayerIfSkill(string playerName) => "null";
+        public static int PlayerCount() => Players.Count; 
+        public static string PlayerIfSkill(string playerName) => "null";</i></b>
     }
 }
-```
+</pre>
+
+Build the solution and run the FitNesse page again. You will see that more tests are now passing. 
+
+![Script Run 3](images/ScriptRun3.png "Second test run with Script table")
+
+The second registration of user John is now rejected (i.e., the test passes), the player count shows the right values, and the second player count now passes as well. The skill checking tests are still failing – as expected, because we didn’t connect that to the subsystem yet. So now let’s work on the skills check. One missing piece is being able to search a player object by name, so we can return the skill level. We will implement that search as a method on PlayerCollection (changes in bold italics):
+
+<pre language="C#">
+using System.Collections.Generic;
+<b><i>using System.Linq;</i></b>
+
+namespace GameManagement
+{
+    public class PlayerCollection : HashSet<Player>
+    {
+        <b><i>public Player FindOnName(string playerName)
+        {
+            return (from Player p in this where p.Name == playerName select p)
+                   .FirstOrDefault();
+        }</i></b>
+    }
+}
+</pre>
