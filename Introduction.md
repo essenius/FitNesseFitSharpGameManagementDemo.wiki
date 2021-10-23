@@ -1,4 +1,4 @@
-##Setting the Scene – Creating a Player Management Subsystem
+## Setting the Scene – Creating a Player Management Subsystem
 Let’s assume we are working on a player management subsystem for a game. We need to be able to record player names and their skill levels in the game. We need functions to add players, remove players, change their skill levels, and get an overview of all players with a certain level. We also want to know the total number of players.
 ## Applying Acceptance Test Driven Development
 With acceptance test driven development (ATDD), the first step of implementation is to decide how we are going to verify that the result behaves correctly. Ideally, we want to agree on that with someone from the business, to be sure that the result is what they want. We are translating the requirements into test cases.
