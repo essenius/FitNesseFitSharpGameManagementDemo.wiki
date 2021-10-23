@@ -102,7 +102,7 @@ namespace GameManagementFixtures
             return Players.Add(player);
         }
 
-        public static int PlayerCount() => Players.Count;
+_**        public static int PlayerCount() => Players.Count;**_
         public static string PlayerIfSkill(string playerName) => "null";
     }
 }
