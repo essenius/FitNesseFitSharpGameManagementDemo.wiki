@@ -35,3 +35,4 @@ cd /D C:\Data\FitNesseDemo\GameManagement\GameManagementFixtures\bin\debug\net5.
 java -jar c:\Apps\FitNesse\fitnesse-standalone.jar -d C:\Data\FitNesseDemo
 ```
 Run the test by entering http://localhost:8080/GameManagementTest?test in a browser. If all goes well, you will see the following as the first few lines:
+![Script Run 1](images/ScriptRun1.png "First test run with Script table")
