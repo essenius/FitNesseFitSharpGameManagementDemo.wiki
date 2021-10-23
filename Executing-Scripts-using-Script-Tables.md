@@ -97,6 +97,7 @@ Expression|	Passes if the actual value
 =~/\d{4}/|	Contains at least 4 consecutive digits
 =~/^\d{4}$/|	Consists of exactly 4 digits (start, 4 digits, end)
 =~/^(?!WrongValue$).*/|	Is not equal to WrongValue
+
 To show the numerical comparison, let’s add a further check. We add another player and check whether the number of players has increased.
 ```
 |ensure   |add player   |Tina  |with skill |advanced     |
