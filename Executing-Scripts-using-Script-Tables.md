@@ -82,7 +82,7 @@ As you have seen so far, you can specify values in the table cells to check whet
 Operator|Definition|Example|Passes if the actual value is
 --|--|--|--
 <	|Less than|	2<_<7	|Between 2 and 7 (exclusive)
->	|Greater than|	>5	|Greater than 5
+&gt;	|Greater than|	&gt;5	|Greater than 5
 <=	|Less than or equal to|	-10<=_<=0|	Between -10 and 0 (inclusive)
 >=	|Greater than or equal to|	>=100	|Not less than 100
 !=	|Not equal to|	!=6|	Any other number than 6
