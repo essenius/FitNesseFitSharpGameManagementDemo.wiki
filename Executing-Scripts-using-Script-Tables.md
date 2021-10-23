@@ -79,8 +79,8 @@ Another question pops up: what if we check for a non-existing player? The busine
 ## Value Comparisons
 As you have seen so far, you can specify values in the table cells to check whether the expected values and the actual values are exactly equal. But you can do relative numerical comparisons as well. The possibilities are shown below. Some examples also show that you can use the underscore (_) to denote the actual value.
 
-Operator|	Definition|	Example|Passes if the actual value is
---|--|--
+Operator|Definition|Example|Passes if the actual value is
+--|--|--|--
 <	|Less than|	2<_<7	|Between 2 and 7 (exclusive)
 >	|Greater than|	>5	|Greater than 5
 <=	|Less than or equal to|	-10<=_<=0|	Between -10 and 0 (inclusive)
