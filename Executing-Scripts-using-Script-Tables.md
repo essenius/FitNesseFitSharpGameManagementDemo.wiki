@@ -84,11 +84,11 @@ Operator|Definition|Example|Passes if the actual value is
 <	|Less than|	2<_<7	|Between 2 and 7 (exclusive)
 &gt;	|Greater than|	&gt;5	|Greater than 5
 <=	|Less than or equal to|	-10<=_<=0|	Between -10 and 0 (inclusive)
->=	|Greater than or equal to|	>=100	|Not less than 100
+&gt;=	|Greater than or equal to|	&gt;=100	|Not less than 100
 !=	|Not equal to|	!=6|	Any other number than 6
 ~=	|Approximately equal to|	~=3.0|	Equal to 3.0 if rounded to 1 decimal 
 
-You cannot use these operators with string values. Instead, you can use a regular expression (Java standard) to do potentially very sophisticated matching operations. The syntax is =~/regex/; see the table below for a few examples (for more details about regular expressions see e.g., [Wikipedia](https://en.wikipedia.org/wiki/Regular_expression)).
+You cannot use these operators with string values. Instead, you can use a regular expression (Java standard) to do potentially very sophisticated matching operations. The syntax is ```=~/regex/```; see the table below for a few examples (for more details about regular expressions see e.g., [Wikipedia](https://en.wikipedia.org/wiki/Regular_expression)).
 
 Some examples of regular expression matching
 Expression|	Passes if the actual value
