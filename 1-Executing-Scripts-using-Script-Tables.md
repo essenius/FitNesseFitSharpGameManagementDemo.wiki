@@ -1,9 +1,9 @@
 ## Adding Players
-We talk to the business rep about the user story “As a game administrator, I am able to register users with their skill levels, so I can manage game competitions”, and he starts explaining: “There are 3 levels: beginner, intermediate and advanced. When a player is added, the user name and the skill level are registered.”
+We talk to the business rep about the user story “As a game administrator, I am able to register users with their skill levels, so I can manage game competitions”, and he starts explaining: “There are 3 levels: beginner, intermediate and advanced. When a player is added, the user name and the skill level are registered.” Let’s create a FitNesse script to reflect that. We create a few users with associated skill levels. 
 
-Let’s create a FitNesse script to reflect that. We create a few users with associated skill levels. 
-1. Create a page `GameManagementTest` (http://localhost:8080/GameManagementTest)
-2. Enter the following content:
+Ensure that you have started FitNesse as per the [readme](..). The current directory doesn't matter very much right now as we are not running tests yet.
+
+Create a page `GameManagementTest` (http://localhost:8080/GameManagementTest) and enter the following content:
 
 ```
 | Script | player management driver                       |
@@ -29,14 +29,9 @@ Let’s have a closer look at the first line of the script after the definition.
 ```
 | ensure | add player | Steve | with skill | beginner     |
 ```
-FitNesse will try and convert the script line into a fixture method to be called with parameters. The parameters can be inserted within the fixture name if they are in a column of themselves. Make sure to put at least a part of the fixture name between each parameter, or use a double pipe between parameters. So, if the first column is a command, the second column is part of the fixture name and the third column can be a parameter. The fourth is again part of the fixture method name, and so on. FitNesse creates the fixture name by concatenating all these parts, “PascalCasing” the words, and eliminating spaces. So, in this case, when executing the test, it will look for the method 
-```
-bool AddPlayerWithSkill(param1, param2)
-```
-It searches for a bool return value since the line starts with `ensure`. Actual parameter types or names are not important; it will work if it can cast the value to it. Here, `string` will be a good fit. The method should return `true` if the player was successfully added, and `false` if not. Our signature becomes:
-```
-bool AddPlayerWithSkill(string playerName, string skillLevel)
-```
+FitNesse will try and convert the script line into a fixture method to be called with parameters. The parameters can be inserted within the fixture name if they are in a column of themselves. Make sure to put at least a part of the fixture name between each parameter, or use a double pipe between parameters. So, if the first column is a command, the second column is part of the fixture name and the third column can be a parameter. The fourth is again part of the fixture method name, and so on. FitNesse creates the fixture name by concatenating all these parts, “PascalCasing” the words, and eliminating spaces. So, in this case, when executing the test, it will look for the method `bool AddPlayerWithSkill(param1, param2)`.
+It searches for a bool return value since the line starts with `ensure`. Actual parameter types or names are not important; it will work if it can cast the value to it. Here, `string` will be a good fit. The method should return `true` if the player was successfully added, and `false` if not. Our signature becomes `bool AddPlayerWithSkill(string playerName, string skillLevel)`.
+
 The following lines in the script are just repeats of the same pattern, to have more test data. Note that FitNesse generally ignores leading and trailing spaces in cells – the pipe symbols indicate the start of a new column, and it is not important whether they align over different rows. Some form of alignment does usually make it easier to read for people though. That is why the FitNesse page editor has a facility to format the table for you. You can also use autoformat, to automatically format the page when it is saved.
 
 The business rep continues "The user name uniquely identifies a player, so there can’t be two players with the same name”. We can test that by trying to add a user with the same name, and expecting that to fail. Furthermore, we expect that the total number of users does not increase.
@@ -54,22 +49,21 @@ We add the following lines to our script (without empty lines in between):
 The second line looks for a method `PlayerCount()` and assigns its return value to symbol `$players`. The third line tries to add player John again, expecting that to fail. The fourth line checks to see if the new player count is the same as it was before the attempt to add John a second time.
 
 ## Checking for Skill Levels
-The observant reader will see that the skill level is different from the first time that John was added. How should the system behave? Our business rep responds *“Completely ignore a duplicate addition. If the skill levels are different, keep the one that was already there”*. We add another line:
+The observant reader will see that the skill level is different from the first time that John was added. How should the system behave? Our business rep responds “Completely ignore a duplicate addition. If the skill levels are different, keep the one that was already there”. 
+
+We add another line:
 ```
 |check    |player      |John |if skill  |advanced    |
 ```
-To run this test, FitNesse will try to execute method
-```
-string PlayerIfSkill(string playerName)
-```
-It will then compare whether the return value of that method is “advanced”, and pass the test if so. 
+To run this test, FitNesse will try to execute method `string PlayerIfSkill(string playerName)`. It will then compare whether the return value of that method is “advanced”, and pass the test if so. 
+
 While we are at it, let’s also verify we didn’t have any side effects so far, and all are still the same as we specified them: 
 ```
 |check    |player      |Steve|if skill  |beginner    |
 |check    |player      |Julie|if skill  |intermediate|
 |check    |player      |Bill |if skill  |intermediate|
 ```
-Another question pops up: what if we check for a non-existing player? The business rep tells us *“the system should signal that in some way”*. Jointly you agree that returning the value null is sufficient.
+Another question pops up: what if we check for a non-existing player? The business rep tells us “the system should signal that in some way”. Jointly you agree that returning the value `null` is sufficient.
 
 ```
 |note     |Check that non-existing players are handled OK|

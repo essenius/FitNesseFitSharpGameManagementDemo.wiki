@@ -1,4 +1,4 @@
-The business rep came back and asked for a change in the test “Hey” he said, “I’ve been thinking. I don’t think the single test for correct handling of duplicates was enough. Can we also add tests for persons with the two other levels?”
+The business rep came back and asked for a change in the test. “Hey” he said, “I’ve been thinking. I don’t think the single test for correct handling of duplicates was enough. Can we also add tests for persons with the two other levels?”
 
 Technically it’s not that hard, so you agree. However, copy/paste is a bad practice, also if we are talking about test cases. 
 
@@ -32,7 +32,6 @@ This is what the test result should look like:
 
 Click the `+` sign in the Scenario box to expand it, and see what tests were executed in there:
 
-ScenarioTableRejectDuplicateExpand
 ![Scenario Table Expanded](images/ScenarioTableRejectDuplicateExpand.png "Scenario Table Expanded")
 
 Note that it is possible to use symbols that were defined in the scenario in the script that called it. In this case you will see that the `$players` symbol is used in the calling script. You should just see it as if the scenario table has been inserted into the script table.

@@ -71,4 +71,4 @@ Below examples show how we did this with a few table types:
 
 I hope that with this tutorial you got a good impression of how you can use FitNesse in your ATDD process, how you can create fixtures for it in C#, and how you can ensure that Wiki test pages can focus on the test worklow and test data, while the lower level technology integration is hidden in the fixtures. I also hope that you realize fixtures should be relatively static - you create them once, and then use use them as building blocks in your test pages. 
 
-Questions/comments/suggestions? [Open an issue](../issues)
+Questions/comments/suggestions? [Open an issue](../issues)!
