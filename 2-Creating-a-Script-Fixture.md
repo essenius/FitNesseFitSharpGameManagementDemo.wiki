@@ -85,34 +85,34 @@ namespace GameManagement
 ```
 Now we have the basic player management structure in place, let’s update the fixture to start using it. Go to `GameManagementFixtures` and add a dependency to `GameManagement`.
 
-Go back to `PlayerManagementDriver` and change it to look as follows (changed lines in bold italics):
+Go back to `PlayerManagementDriver` and change it to look as follows:
 
-<pre>
-<b><i>using GameManagement;</i></b>
+```c#
+using GameManagement;
 
 namespace GameManagementFixtures
 {
     public class PlayerManagementDriver
     {
-        <b><i>private static readonly PlayerCollection Players = new PlayerCollection();
+        private static readonly PlayerCollection Players = new PlayerCollection();
 
-        <b>public static bool AddPlayerWithSkill(string playerName, string skillLevel)</b>
+        public static bool AddPlayerWithSkill(string playerName, string skillLevel)
         {
             var player = new Player(playerName,skillLevel);
             return Players.Add(player);
         }
 
         public static int PlayerCount() => Players.Count; 
-        public static string PlayerIfSkill(string playerName) => "null";</i></b>
+        public static string PlayerIfSkill(string playerName) => "null";
     }
 }
-</pre>
+```
 
 Build the solution and run the FitNesse page again. You will see that more tests are now passing. 
 
 ![Script Run 3](images/ScriptRun3.png "Second test run with Script table")
 
-The second registration of user John is now rejected (i.e., the test passes), the player count shows the right values, and the second player count now passes as well. The skill checking tests are still failing – as expected, because we didn’t connect that to the subsystem yet. So now let’s work on the skills check. One missing piece is being able to search a player object by name, so we can return the skill level. We will implement that search as a method on `PlayerCollection` (changes in bold italics):
+The second registration of user John is now rejected (i.e., the test passes), the player count shows the right values, and the second player count now passes as well. The skill checking tests are still failing – as expected, because we didn’t connect that to the subsystem yet. So now let’s work on the skills check. One missing piece is being able to search a player object by name, so we can return the skill level. We will implement that search as a method on `PlayerCollection`:
 
 <pre language="C#">
 using System.Collections.Generic;
