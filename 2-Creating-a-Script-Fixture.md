@@ -1,4 +1,4 @@
-Create a new solution with a C# .NET 5.0 class library named ```GameManagementFixtures```. Since the script was called player management driver, we need to call the fixture ```PlayerManagementDriver```. So, for starters, we will create a class ```PlayerManagementDriver``` with method ```AddPlayerWithSkill```. 
+Create a new solution with a C# .NET 5.0 class library named `GameManagementFixtures`. Since the script was called player management driver, we need to call the fixture `PlayerManagementDriver`. So, for starters, we will create a class `PlayerManagementDriver` with method `AddPlayerWithSkill`. 
 
 ```c#
 using System.Collections.Generic;
@@ -14,7 +14,7 @@ namespace GameManagementFixtures
 ```
 This is the simplest implementation that compiles and communicates well with FitNesse. Of course, it doesn’t do anything yet. We’re just making sure that the setup works. 
 
-To make sure that FitNesse can find the fixture assembly, create a file ```config.xml``` with the following content in project ```GameManagementFixtures```, and make it copy to the output directory on build.
+To make sure that FitNesse can find the fixture assembly, create a file `config.xml` with the following content in project `GameManagementFixtures`, and make it copy to the output directory on build.
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -37,7 +37,7 @@ java -jar c:\Apps\FitNesse\fitnesse-standalone.jar -d C:\Data\FitNesseDemo
 Run the test by entering http://localhost:8080/GameManagementTest?test in a browser. If all goes well, you will see the following as the first few lines:
 ![Script Run 1](images/ScriptRun1.png "First test run with Script table")
 
-FitNesse warns that the PlayerCount method does not exist. So the next thing to create that method, again with the simplest implementation that compiles. We also need a method PlayerIfSkill:
+FitNesse warns that the `PlayerCount` method does not exist. So the next thing is to create that method, again with the simplest implementation that compiles. We also need a method `PlayerIfSkill`:
 ```c#
         public static int PlayerCount() => 0;
 
@@ -51,7 +51,7 @@ Good – so we have the right fixture structure in place now. Not all assertions
 ##	The Player Management Subsystem
 We do a quick design session for the player management subsystem. The player list looks like a collection. However, it would make more sense to take a collection that doesn’t allow duplicates. A HashSet seems a good fit. We will base it on a Player object.
 
-Let’s first make a class that represents a player. Create a new project GameManagement with a class called Player in it. Besides the obvious Name and Level properties, we also redefine the Equals() method –we define two Player objects as being equal if they have the same name. Further we redefine GetHashCode() to make sure that we create a hash based on the unique property (name). 
+Let’s first make a class that represents a player. Create a new project `GameManagement` with a class called `Player` in it. Besides the obvious Name and Level properties, we also redefine the `Equals()` method –we define two Player objects as being equal if they have the same name. Further we redefine `GetHashCode()` to make sure that we create a hash based on the unique property (name). 
 ```c#
 namespace GameManagement
 {
@@ -71,7 +71,7 @@ namespace GameManagement
     }
 }
 ```
-Now we can use it in a ```HashSet```.  Create a class called PlayerCollection with the following content:
+Now we can use it in a `HashSet`.  Create a class called `PlayerCollection` with the following content:
 
 ```c#
 using System.Collections.Generic;
@@ -83,9 +83,9 @@ namespace GameManagement
     }
 }
 ```
-Now we have the basic player management structure in place, let’s update the fixture to start using it. Go to ```GameManagementFixtures``` and add a dependency to ```GameManagement```.
+Now we have the basic player management structure in place, let’s update the fixture to start using it. Go to `GameManagementFixtures` and add a dependency to `GameManagement`.
 
-Go back to ```PlayerManagementDriver``` and change it to look as follows (changed lines in bold italics):
+Go back to `PlayerManagementDriver` and change it to look as follows (changed lines in bold italics):
 
 <pre>
 <b><i>using GameManagement;</i></b>
@@ -112,7 +112,7 @@ Build the solution and run the FitNesse page again. You will see that more tests
 
 ![Script Run 3](images/ScriptRun3.png "Second test run with Script table")
 
-The second registration of user John is now rejected (i.e., the test passes), the player count shows the right values, and the second player count now passes as well. The skill checking tests are still failing – as expected, because we didn’t connect that to the subsystem yet. So now let’s work on the skills check. One missing piece is being able to search a player object by name, so we can return the skill level. We will implement that search as a method on PlayerCollection (changes in bold italics):
+The second registration of user John is now rejected (i.e., the test passes), the player count shows the right values, and the second player count now passes as well. The skill checking tests are still failing – as expected, because we didn’t connect that to the subsystem yet. So now let’s work on the skills check. One missing piece is being able to search a player object by name, so we can return the skill level. We will implement that search as a method on `PlayerCollection` (changes in bold italics):
 
 <pre language="C#">
 using System.Collections.Generic;
