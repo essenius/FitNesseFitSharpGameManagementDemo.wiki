@@ -1,5 +1,15 @@
 # Tutorial - ATDD with FitNesse and C# Fixtures
 
+
+## Note from the author
+FitNesse is a great tool to enable automated acceptance testing. Despite that it has been around for a very long time, there are not many other tools that match its capabilities. But I also saw that many people have difficulty in understanding how to use it, and as a consequence are turning to less able tools, or are using the tool in a sub-optimal way. While the [FitNesse wiki](http://fitnesse.org) is a valuable resource, further documentation on FitNesse is quite scattered. 
+
+That is why I started this repo - I wanted to show with relatively simple examples how FitNesse can be used in acceptance test driven development as it was supposed to be used. And I created this tutorial because I would have liked it to exist when I started working with FitNesse. I put in quite a few things that I found out over the years but would have liked to know earlier. I hope with this I can give others this head start.
+
+If you have any questions, feedback or suggestions please [open an issue in this repo](../issues)
+
+-- Rik Essenius
+
 ## Setting the Scene – Creating a Player Management Subsystem
 Let’s assume we are working on a player management subsystem for a game. We need to be able to record player names and their skill levels in the game. We need functions to add players, remove players, change their skill levels, and get an overview of all players with a certain level. We also want to know the total number of players.
 ## Applying Acceptance Test Driven Development
