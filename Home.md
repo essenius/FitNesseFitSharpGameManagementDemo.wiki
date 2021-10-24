@@ -9,6 +9,6 @@ Many people know the concept of Unit Test-Driven Development (UTDD), where you w
 
 Acceptance tests are where FitNesse comes in, so we will focus on the ATDD cycle. Writing FitNesse test pages together with someone representing the business has shown to be a very good way of reaching agreement. It will allow you to make sure that there is a shared understanding of the problem. After the acceptance tests have been specified, the developers go off to build the code (preferably using Unit Test Driven Development) and they know when they are done: when all acceptance tests pass. Note that it is not necessary (nor desired) for the UTDD cycle to use FitNesse as well; you can use the standard unit testing framework, and just run the FitNesse test as verification when you are done. 
 
-It is assumed that you have already setup FitNesse with FitSharp as described in the [readme](..). That will setup the result of this tutorial. If you want to build it all yourself, then don't download the source code and test pages.
+It is assumed that you have already setup FitNesse with FitSharp as described in the [readme](..), excluding the fixtures and test pages. This tutorial will incrementally build up the code (fixtures and test cases) that you can find in the repo.
 
 We will start by showing the Script Table in action on page [1 Executing Scripts Using Script Tables](1-Executing-Scripts-using-Script-Tables).
