@@ -44,7 +44,7 @@ Here is what things should look like when you run the test:
 
 Of course, you could move the library definition to the Setup page; then the function would be available to all the suite pages. But since we only need it on this page, we chose not to do that.
 
-## Reducing Clutter by Using Define Table Type and Library
+## Reducing Clutter by Using Define Table Type
 
 Some people don’t find it very intuitive or readable to use table qualifiers like `Decision`, `Table`, `Query` etc. You can get around that by making a mapping between fixtures and their table types once, and then you can use the fixture without explicitly mentioning the table type.
 
@@ -62,8 +62,13 @@ Under `GameManagementSuite`, create a `SuiteSetup` page and enter the following 
 Now, instead of having to use: `|Dynamic Decision:Skills Overview|`	you can simply use `|Skills Overview|`.
 
 Below examples show how we did this with a few table types:
+
 ![Define Table Type Player Managent Driver](images/DefineTableTypePlayerManagementDriver.png)
 ![Define Table Type Overview](images/DefineTableTypeOverview.png)
 ![Define Table Type Add Players](images/DefineTableTypeAddPlayers.png)
 ![Define Table Type Skills Overview](images/DefineTableTypeSkillsOverview.png)
 ![Define Table Type Players With Skill](images/DefineTableTypePlayersWithSkill.png)
+
+I hope that with this tutorial you got a good impression of how you can use FitNesse in your ATDD process, how you can create fixtures for it in C#, and how you can ensure that Wiki test pages can focus on the test worklow and test data, while the lower level technology integration is hidden in the fixtures. I also hope that you realize fixtures should be relatively static - you create them once, and then use use them as building blocks in your test pages. 
+
+Questions/comments/suggestions? [Open an issue](../issues)
