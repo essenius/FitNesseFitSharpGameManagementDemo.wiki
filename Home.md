@@ -11,4 +11,4 @@ Acceptance tests are where FitNesse comes in, so we will focus on the ATDD cycle
 
 It is assumed that you have already setup FitNesse with FitSharp as described in the [readme](..), excluding the fixtures and test pages. This tutorial will incrementally build up the code (fixtures and test cases) that you can find in the repo.
 
-We will start by showing the Script Table in action on page [1 Executing Scripts Using Script Tables](1-Executing-Scripts-using-Script-Tables).
+We will start by showing the [Script Table in action](1-Executing-Scripts-using-Script-Tables).

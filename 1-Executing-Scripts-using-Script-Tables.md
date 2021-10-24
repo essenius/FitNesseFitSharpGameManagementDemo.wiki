@@ -2,7 +2,7 @@
 We talk to the business rep about the user story “As a game administrator, I am able to register users with their skill levels, so I can manage game competitions”, and he starts explaining: “There are 3 levels: beginner, intermediate and advanced. When a player is added, the user name and the skill level are registered.”
 
 Let’s create a FitNesse script to reflect that. We create a few users with associated skill levels. 
-1. Create a page ```GameManagementTest``` (http://localhost:8080/GameManagementTest)
+1. Create a page `GameManagementTest` (http://localhost:8080/GameManagementTest)
 2. Enter the following content:
 
 ```
@@ -13,7 +13,7 @@ Let’s create a FitNesse script to reflect that. We create a few users with ass
 | ensure | add player | John  | with skill | advanced     |
 ```
 
-The first line identifies the fixture: It is a script fixture with name ```player management driver```. This indicates that it stimulates the player management subsystem of our application. The following lines call fixture methods to execute a test step. The first column in a line can contain a (case insensitive) command, which affects how it interacts with the fixture code. The table below shows all available commands. The default command (i.e. the command taken if you don’t specify one) is ```ensure```.
+The first line identifies the fixture: It is a script fixture with name `player management driver`. This indicates that it stimulates the player management subsystem of our application. The following lines call fixture methods to execute a test step. The first column in a line can contain a (case insensitive) command, which affects how it interacts with the fixture code. The table below shows all available commands. The default command (i.e. the command taken if you don’t specify one) is `ensure`.
 
 
 Command|Behavior
@@ -33,16 +33,16 @@ FitNesse will try and convert the script line into a fixture method to be called
 ```
 bool AddPlayerWithSkill(param1, param2)
 ```
-It searches for a bool return value since the line starts with ```ensure```. Actual parameter types or names are not important; it will work if it can cast the value to it. Here, ```string``` will be a good fit. The method should return ```true``` if the player was successfully added, and ```false``` if not. Our signature becomes:
+It searches for a bool return value since the line starts with `ensure`. Actual parameter types or names are not important; it will work if it can cast the value to it. Here, `string` will be a good fit. The method should return `true` if the player was successfully added, and `false` if not. Our signature becomes:
 ```
 bool AddPlayerWithSkill(string playerName, string skillLevel)
 ```
 The following lines in the script are just repeats of the same pattern, to have more test data. Note that FitNesse generally ignores leading and trailing spaces in cells – the pipe symbols indicate the start of a new column, and it is not important whether they align over different rows. Some form of alignment does usually make it easier to read for people though. That is why the FitNesse page editor has a facility to format the table for you. You can also use autoformat, to automatically format the page when it is saved.
 
-The business rep continues *"The user name uniquely identifies a player, so there can’t be two players with the same name”*. We can test that by trying to add a user with the same name, and expecting that to fail. Furthermore, we expect that the total number of users does not increase.
+The business rep continues "The user name uniquely identifies a player, so there can’t be two players with the same name”. We can test that by trying to add a user with the same name, and expecting that to fail. Furthermore, we expect that the total number of users does not increase.
 
 ## Storing Temporary Results with Symbols
-The requirement posed in the previous section implies we need to retrieve the number of players before the attempt, and check that against the number of players after the attempt. In other words, we need to store a temporary result. For that, FitNesse has the concept of symbols. They start with a dollar sign (```$```) followed by an identifier. Their scope is a test page, so you can’t share the values between different pages. They are quite similar to variables in programming languages. 
+The requirement posed in the previous section implies we need to retrieve the number of players before the attempt, and check that against the number of players after the attempt. In other words, we need to store a temporary result. For that, FitNesse has the concept of symbols. They start with a dollar sign (`$`) followed by an identifier. Their scope is a test page, so you can’t share the values between different pages. They are quite similar to variables in programming languages. 
 
 We add the following lines to our script (without empty lines in between):
 ```
@@ -51,7 +51,7 @@ We add the following lines to our script (without empty lines in between):
 |reject   |add player  |John |with skill|intermediate|
 |check    |player count|$players                     |
 ```
-The second line looks for a method ```PlayerCount()``` and assigns its return value to symbol ```$players```. The third line tries to add player John again, expecting that to fail. The fourth line checks to see if the new player count is the same as it was before the attempt to add John a second time.
+The second line looks for a method `PlayerCount()` and assigns its return value to symbol `$players`. The third line tries to add player John again, expecting that to fail. The fourth line checks to see if the new player count is the same as it was before the attempt to add John a second time.
 
 ## Checking for Skill Levels
 The observant reader will see that the skill level is different from the first time that John was added. How should the system behave? Our business rep responds *“Completely ignore a duplicate addition. If the skill levels are different, keep the one that was already there”*. We add another line:
@@ -88,7 +88,7 @@ Operator|Definition|Example|Passes if the actual value is
 !=	|Not equal to|	!=6|	Any other number than 6
 ~=	|Approximately equal to|	~=3.0|	Equal to 3.0 if rounded to 1 decimal 
 
-You cannot use these operators with string values. Instead, you can use a regular expression (Java standard) to do potentially very sophisticated matching operations. The syntax is ```=~/regex/```; see the table below for a few examples (for more details about regular expressions see e.g., [Wikipedia](https://en.wikipedia.org/wiki/Regular_expression)).
+You cannot use these operators with string values. Instead, you can use a regular expression (Java standard) to do potentially very sophisticated matching operations. The syntax is `=~/regex/`; see the table below for a few examples (for more details about regular expressions see e.g., [Wikipedia](https://en.wikipedia.org/wiki/Regular_expression)).
 
 Some examples of regular expression matching
 Expression|	Passes if the actual value
@@ -103,10 +103,11 @@ To show the numerical comparison, let’s add a further check. We add another pl
 |ensure   |add player   |Tina  |with skill |advanced     |
 |check    |player count |>$players                       |
 ```
-The comparison ```>$players``` in the second line checks whether the value returned from ```PlayerCount()``` is larger than the value of symbol ```$players``` which we set earlier. 
+The comparison `>$players` in the second line checks whether the value returned from `PlayerCount()` is larger than the value of symbol `$players` which we set earlier. 
 
 The complete test page should now look as follows:
-```|Script   |player management driver                      |
+```
+|Script   |player management driver                      |
 |ensure   |add player   |Steve |with skill |beginner     |
 |ensure   |add player   |Julie |with skill |intermediate |
 |ensure   |add player   |Bill  |with skill |intermediate |

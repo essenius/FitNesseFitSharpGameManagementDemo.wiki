@@ -1,4 +1,4 @@
-The business rep came back and asked for a change in the test *“Hey”* he said, *“I’ve been thinking. I don’t think the single test for correct handling of duplicates was enough. Can we also add tests for persons with the two other levels?”*
+The business rep came back and asked for a change in the test “Hey” he said, “I’ve been thinking. I don’t think the single test for correct handling of duplicates was enough. Can we also add tests for persons with the two other levels?”
 
 Technically it’s not that hard, so you agree. However, copy/paste is a bad practice, also if we are talking about test cases. 
 
@@ -57,3 +57,5 @@ We re-used the fixture call that returns the skill level for a certain player (`
 The scenarios are typically tables you would like to re-use across different test pages. That is why FitNesse supports the concept of a Scenario Library. Create a page called `ScenarioLibrary` (http://localhost:8080/GameManagementSuite.ScenarioLibrary) and move the scenario in there (i.e. delete it from the `DuplicateTest` page as well). Run the test again; note the reference to the `ScenarioLibrary`. All tests should still pass, and you can now re-use the scenario across all the tests in the `GameManagementSuite` hierarchy.
 
 ![Scenario Library](images/ScenarioTableWithLevelCheck.png "Scenario Library")
+
+There is one often used table that we haven't covered yet, and that's the [Decision Table](6-Data-Driven-Tests-With-Decision-Tables), up next.

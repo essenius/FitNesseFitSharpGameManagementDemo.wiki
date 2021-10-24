@@ -5,7 +5,7 @@ That is why FitNesse has the concept of Test Suites, i.e., a set of related test
 
 In the browser, enter http://localhost:8080/GameManagementSuite. You will get a creation page. Accept the defaults and save. 
 
-Now go back to the GameManagementTest page and move it under the suite. Click Tools – Move
+Now go back to the `GameManagementTest` page and move it under the suite. Click Tools – Move
 
 ![Move Page](images/SplitPageMove.png "Move a page")
 
@@ -17,13 +17,13 @@ The page has now moved to http://localhost:8080/GameManagementSuite.GameManageme
 
 ![Suite Contents](images/SplitPageContents.png "Suite Contents")
 
-FitNesse shows the pages under the suite (that’s what the default content does), and you see a Suite link instead of a Test link in the top bar. FitNesse guessed this is a suite page because it ends with Suite. If you used a different name, you could mark the page as Suite on the Properties page. What that Suite link does is running all tests on all pages below this suite page. Click it to see what happens:
+FitNesse shows the pages under the suite (that’s what the default content does), and you see a `Suite` link instead of a `Test` link in the top bar. FitNesse guessed this is a suite page because it ends with `Suite`. If you used a different name, you could mark the page as `Suite` on the `Properties` page. What that Suite link does is running all tests on all pages below this suite page. Click it to see what happens:
 
 ![Suite Run](images/SplitPageSuiteRun.png "Suite Run")
 
 ## Initializing Tests with the SetUp Page
 
-For this suite, we want to setup the system under test once, and run several tests from the same base data. We do not want to duplicate that for each test in the suite. FitNesse supports that via a special page called SetUp, which is executed before every test in a suite. Go to http://localhost:8080/GameManagementSuite.SetUp and put in the following content:
+For this suite, we want to setup the system under test once, and run several tests from the same base data. We do not want to duplicate that for each test in the suite. FitNesse supports that via a special page called `SetUp`, which is executed before every test in a suite. Go to http://localhost:8080/GameManagementSuite.SetUp and put in the following content:
 
 ```
 |Script|player management driver                |
@@ -47,12 +47,12 @@ Save the page. Since we now extracted the buildup of our test data, we remove th
 |ensure   |add player    |Tina   |with skill  |advanced      |
 |check    |player count  |>$players                          | 
 ```
-Rerun the suite. You will now see there is an included page called GameManagementSuite.Setup. The tests should still pass, and although some of the assertions are now in the included page instead of the main page, they are still counted in the summary bar:
+Rerun the suite. You will now see there is an included page called `GameManagementSuite.Setup`. The tests should still pass, and although some of the assertions are now in the included page instead of the main page, they are still counted in the summary bar:
 ![Setup Page](images/SplitPageSetup.png "Setup Page")
 
 ## Isolating Tests
 
-Now we can split the different tests without duplicating content. Let’s first create a test case to check for handling duplicate players. Create a new page `DuplicateTest` under `GameManagementSuite`. Go to http://localhost:8080/GameManagementSuite.DuplicateTest and replace the default content by:
+Now we can split the different tests without duplicating content. Let’s first create a test case to check for handling duplicate players. Create a new page `DuplicateTest` under `GameManagementSuite`: Go to http://localhost:8080/GameManagementSuite.DuplicateTest and replace the default content by:
 
 ```
 Attempting to register an already existing user should fail. Player count should remain the same, and skill levels should not be changed.
@@ -139,4 +139,4 @@ SuiteSetUp
 SuiteTearDown
 ```
 
-Anothere way to eliminate duplication is using Scenario Tables. See [5 Avoiding Duplication with Scenario Tables](5-Avoiding-Duplication-with-Scenario-Tables) to learn more.
+Another tool we can use to eliminate duplication is the Scenario Table. See [5 Avoiding Duplication with Scenario Tables](5-Avoiding-Duplication-with-Scenario-Tables) to learn more.

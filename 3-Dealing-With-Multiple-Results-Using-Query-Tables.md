@@ -1,4 +1,4 @@
-[Decision tables](https://github.com/essenius/FitNesseFitSharpFibonacciDemo/wiki/Creating-Decision-Table-Fixtures) and [Script tables](1-Executing-Scripts-using-Script-Tables) are very useful, but they are not good at dealing with multiple results. With Query tables, you can define a set of results that you want to validate. Let’s see it in action. First, we’ll work on the test page again. Add the following to the page (note the empty line at the start - this is a new table so we need to separate it from the previous one):
+[Script tables](1-Executing-Scripts-using-Script-Tables) are very useful, but they are not good at dealing with multiple results. With Query tables, you can define a set of results that you want to validate. Let’s see it in action. First, we’ll work on the test page again. Add the following to the page (note the empty line at the start - this is a new table so we need to separate it from the previous one):
 
 ```
 
@@ -8,7 +8,7 @@
 |Julie                                 |
 ```
 
-This is a simple table of course, there is only one column. But it shows the principle. The same as with the other table types, it refers to a fixture class and this one is called PlayersWithSkill. The parameter on the first line translates to a parameter in the class constructor (a facility that works in all table types, not just this one). The second line shows all the field names (in this case just Player) and the following lines show the expected values. 
+This is a simple table with just one column. But it shows the principle. The same as with the other table types, it refers to a fixture class and this one is called `PlayersWithSkill`. The parameter on the first line translates to a parameter in the class constructor (a facility that works in all table types, not just this one). The second line shows all the field names (in this case just Player) and the following lines show the expected values. 
 
 Also, delete the following lines, since they will now be checked another way:
 
@@ -22,7 +22,7 @@ We can already see that this requires an extension to the player management subs
             from Player p in this where p.Level == level select p;
 ```
 
-Let’s implement the fixture code. That is a bit more complicated. As discussed, you need a constructor to be able to make the parameter value known. Further, you need a method Query that returns a list of objects – actually, it is a list of rows, and each row is a list of columns, and each column is a list containing of a name/value pair. 
+Let’s implement the fixture code. That is a bit more complicated. As discussed, you need a constructor to be able to make the parameter value known. Further, you need a method `Query` that returns a list of objects – actually, it is a list of rows, and each row is a list of columns, and each column is a list containing of a name/value pair. 
 
 In the `GameManagementFixtures` project, create a class `PlayersWithSkill`:
 
@@ -62,13 +62,13 @@ namespace GameManagementFixtures
 }
 ```
 
-Now remove the private static `Players` object in `PlayerManagementDriver`, replace all occurrences of `Players` by `StaticGame.Players` in the `PlayersWithSkill` and `PlayerManagementDriver` classes. Build and deploy the assemblies, and run the test again.
+Now remove the private static `Players` object in `PlayerManagementDriver`, replace all occurrences of `Players` by `StaticGame.Players` in the `PlayersWithSkill` and `PlayerManagementDriver` classes. Build the assemblies, and run the test again.
 
 ![Query Run 1 passing](images/QueryRun1.png "Query Run 1 passing")
 
-It works! So not only did we successfully implement a query fixture, but we also showed how it is possible to share context between fixtures. Such a singleton class is also a good place to store other shareable resources as database connections etc.
-All tests pass again, so you demo your result to the business rep. *“Well done again”* he says. *“Now I want you to work on being able to change the level of a user, and removing users”*. Jointly you decide that the player management driver should be extended to implement that.  
-First, we take on the test page. You ask what needs to be done if the user doesn’t exist. He says *“Both a change and a remove should be rejected if the player does not exist.“*
+It works! So not only did we successfully implement a query fixture, but we also showed how it is possible to share context between fixtures. Such a 'singleton' class is also a good place to store other shareable resources as database connections etc.
+All tests pass again, so you demo your result to the business rep. “Well done again” he says. “Now I'd like you to work on being able to change the level of a user, and removing users”. You decide that the player management driver should be extended to implement that.  
+First, we take on the test page. You ask what needs to be done if the user doesn’t exist. He says “Both a change and a remove should be rejected if the player does not exist.“
 
 Add the following to the FitNesse page `GameManagementTest`:
 
@@ -110,4 +110,4 @@ We don’t need to change the player management subsystem as all functionality i
 Again, build the solution, and rerun the tests. If all goes well, the last part of the page should look as follows:
 ![Query Run 2 passing](images/QueryRun1.png "Query Run 2 passing")
 
-You will probably agree that our test page is getting quite long already. Read on at [4 Structuring Tests With Suites](4-Structuring-Tests-With-Suites) on how we can deal with that.
+You will probably agree that our test page is getting quite long already. Read on at [4 Structuring Tests With Suites](4-Structuring-Tests-With-Suites) how we can deal with that.
