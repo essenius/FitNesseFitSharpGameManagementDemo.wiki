@@ -124,3 +124,4 @@ The complete test page should now look as follows:
 |ensure   |add player   |Tina  |with skill |advanced     |
 |check    |player count |>$players                       |
 ```
+We have the test page ready to go. Let's check how we can [implement a fixture to run this script](2-Creating-a-Script-Fixture).

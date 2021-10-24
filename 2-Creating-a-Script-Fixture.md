@@ -146,4 +146,4 @@ Build, and run the test again. It seems we are there! Since all tests pass, you 
 
  “Cool, good job.” he says. “Now I want to see a list of people who have a certain level. We can then use that list later to see who can play against each other. First, let’s check if the list of intermediate level players consists of Bill and Julie.”
 
- We'll discuss how to do that on the page [Dealing with multiple results using Query Tables](3-Dealing-With-Multiple-Results-Using-Query-Tables.md)
+ We'll discuss how to do that on the page [Dealing with multiple results using Query Tables](3-Dealing-With-Multiple-Results-Using-Query-Tables)
