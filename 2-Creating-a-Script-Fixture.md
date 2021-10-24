@@ -35,7 +35,7 @@ cd /D C:\Data\FitNesseDemo\GameManagement\GameManagementFixtures\bin\debug\net5.
 java -jar c:\Apps\FitNesse\fitnesse-standalone.jar -d C:\Data\FitNesseDemo
 ```
 Run the test by entering http://localhost:8080/GameManagementTest?test in a browser. If all goes well, you will see the following as the first few lines:
-![Script Run 1](images/ScriptRun1.png "First test run with Script table")
+![First test run](images/ScriptRun1.png "First test run with Script table")
 
 FitNesse warns that the `PlayerCount` method does not exist. So the next thing is to create that method, again with the simplest implementation that compiles. We also need a method `PlayerIfSkill`:
 ```c#
@@ -44,7 +44,7 @@ FitNesse warns that the `PlayerCount` method does not exist. So the next thing i
         public static string PlayerIfSkill(string playerName) => "null";
 ```
 After building, this is what the test result should look like now:
-![Script Run 2](images/ScriptRun2.png "Second test run with Script table")
+![Test run without exception](images/ScriptRun2.png "Test run without exception")
 
 Good – so we have the right fixture structure in place now. Not all assertions are right yet, but that makes sense – we didn’t build the system yet. But at least we know in enough detail what it should be capable of doing. 
 
@@ -110,7 +110,7 @@ namespace GameManagementFixtures
 
 Build the solution and run the FitNesse page again. You will see that more tests are now passing. 
 
-![Script Run 3](images/ScriptRun3.png "Second test run with Script table")
+![Test run with Player if Skill null](images/ScriptRun3.png "Test run with Player if Skill null")
 
 The second registration of user John is now rejected (i.e., the test passes), the player count shows the right values, and the second player count now passes as well. The skill checking tests are still failing – as expected, because we didn’t connect that to the subsystem yet. So now let’s work on the skills check. One missing piece is being able to search a player object by name, so we can return the skill level. We will implement that search as a method on `PlayerCollection`:
 
@@ -122,11 +122,26 @@ namespace GameManagement
 {
     public class PlayerCollection : HashSet<Player>
     {
-        <b><i>public Player FindOnName(string playerName)
+       public Player FindOnName(string playerName)
         {
             return (from Player p in this where p.Name == playerName select p)
                    .FirstOrDefault();
-        }</i></b>
+        }
     }
 }
 ```
+Now update the PlayerIfSkills method in `PlayerManagementDriver` as follows:
+```c#
+        public static string PlayerIfSkill(string playerName)
+        {
+            var player = Players.FindOnName(playerName);
+            return player == null ? "null" : player.Level;
+        }
+```
+Build, and run the test again. It seems we are there! Since all tests pass, you are done with this part of the work and you show the result to the business rep.
+
+![Test run all passing](images/ScriptRun4.png "Test run all passing")
+
+ “Cool, good job.” he says. “Now I want to see a list of people who have a certain level. We can then use that list later to see who can play against each other. First, let’s check if the list of intermediate level players consists of Bill and Julie.”
+
+ We'll discuss how to do that on the page [Dealing with multiple results using Query Tables](3-Dealing-With-Multiple-Results-Using-Query-Tables.md)
