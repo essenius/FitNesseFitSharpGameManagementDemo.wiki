@@ -1,4 +1,4 @@
-The Table table is probably the most flexible one of all. It works together with a fixture that accepts an arbitrary table and returns a table of results. Let’s show a simple example. Under GameManagementSuite, we create a new page OverviewPage with content:
+We have now seen [Script Tables](1-Executing-Scripts-using-Script-Tables), [Query Tables](3-Dealing-With-Multiple-Results-Using-Query-Tables), [Decision Tables](6-Data-Driven-Tests-With-Decision-Tables), and [Scenario Tables](5-Avoiding-Duplication-with-Scenario-Tables). The Table table is the most flexible one of all. It works together with a fixture that accepts an arbitrary table and returns a table of results. Let’s show a simple example. Under `GameManagementSuite`, we create a new page OverviewPage with content:
 
 ```
 | table:overview |
@@ -26,8 +26,26 @@ namespace GameManagementFixtures
 }
 ```
 
-The fixture simply reports back how many players there are, but it can become as complex as you want to make it. The only requirement is that the table returned is at least the size of the table that went in.
+The fixture simply reports back how many players there are (and marks it as passed), but it can become as complex as you want to make it. The only requirement is that the table returned is at least the size of the table that went in.
 
 ![Table Table](images/TableTable.png "Table Table")
 
+Other things that you can pass back in table cells:
+
+Cell value|Behavior on original content
+--|--
+pass|Marked passing (green)
+pass:<message>|Replaced with <message> and marked passing
+fail|Marked failing (red)
+fail:<message>|Replaced with <message> and marked failing
+ignore|Marked ignored
+ignore:<message>|Replaced with <message> and marked ignored
+report:<message>|Replaced with <message> without marking
+<empty string> or no change|Unchanged
+error:<message>|Marked as exception (yellow) with message
+<anything else>|Replaced with <anything else> and marked failing 
+
+
 The [FitNesse Table Table documentation on the wiki](http://fitnesse.org/FitNesse.FullReferenceGuide.UserGuide.WritingAcceptanceTests.SliM.TableTable)  contains a demo that checks the validity of a scoring table for bowling. This uses Java based fixtures, but you could translate that quite easily to C#.
+
+The flexibility of Table Tables comes at the cost of requiring more work from the fixture code. Most fixtures just return the actual values and let FitNesse take care of the pass/fail evaluation. That is not the case for a table table. Its fixture must implement its own test evaluation algorithm, and it will return the pass/fail result for each test. FitNesse will only register and display the results. This means that implementing such a fixture is typically more complex, requires more effort and has more chance of defects than implementing another fixture type. Therefore, you should carefully consider whether you really need a table table, or whether another type of test table would be more suitable.
