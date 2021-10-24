@@ -114,9 +114,9 @@ Build the solution and run the FitNesse page again. You will see that more tests
 
 The second registration of user John is now rejected (i.e., the test passes), the player count shows the right values, and the second player count now passes as well. The skill checking tests are still failing – as expected, because we didn’t connect that to the subsystem yet. So now let’s work on the skills check. One missing piece is being able to search a player object by name, so we can return the skill level. We will implement that search as a method on `PlayerCollection`:
 
-<pre language="C#">
+```c#
 using System.Collections.Generic;
-<b><i>using System.Linq;</i></b>
+using System.Linq;
 
 namespace GameManagement
 {
@@ -129,4 +129,4 @@ namespace GameManagement
         }</i></b>
     }
 }
-</pre>
+```
