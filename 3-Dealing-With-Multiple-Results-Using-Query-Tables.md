@@ -12,7 +12,7 @@ This is a simple table of course, there is only one column. But it shows the pri
 
 Also, delete the following lines, since they will now be checked another way:
 
-~| check  | player     | Julie | if skill   | intermediate   |~
+~| check  | player     | Julie | if skill   | intermediate   |~<br/>
 ~| check  | player     | Bill  | if skill   | intermediate   |~
 
 We can already see that this requires an extension to the player management subsystem. We don’t have a way to return a “sub-collection” yet. So, let’s create that first. Go to `PlayerCollection` and add the following method to the class:
@@ -110,4 +110,4 @@ We don’t need to change the player management subsystem as all functionality i
 Again, build the solution, and rerun the tests. If all goes well, the last part of the page should look as follows:
 ![Query Run 2 passing](images/QueryRun1.png "Query Run 2 passing")
 
-You will probably agree that our test page is getting quite long already. Read on at [4 Splitting Pages](4-Splitting-Pages) on how we can deal with that.
+You will probably agree that our test page is getting quite long already. Read on at [4 Structuring Tests With Suites](4-Structuring-Tests-With-Suites) on how we can deal with that.
