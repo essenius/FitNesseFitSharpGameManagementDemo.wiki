@@ -1,4 +1,4 @@
-You will probably agree that our test page is getting quite long already. It is good practice to try and make test cases relatively short and independent. However, that tends to translate into duplication of initialization code etc., which is obviously *not* such a good practice. 
+After seeing the [previous result](3-Dealing-With-Multiple-Results-Using-Query-Tables), you will probably agree that our test page is getting quite long already. It is good practice to try and make test cases relatively short and independent. However, that tends to translate into duplication of initialization code etc., which is obviously *not* such a good practice. 
 
 ## Creating a suite
 That is why FitNesse has the concept of Test Suites, i.e., a set of related test pages. You set this up by making a parent page and putting the test pages under this.  

@@ -1,4 +1,4 @@
-Decision tables and Script tables are very useful, but they are not good at dealing with multiple results. With Query tables, you can define a set of results that you want to validate. Let’s see it in action. First, we’ll work on the test page again. Add the following to the page (note the empty line at the start - this is a new table so we need to separate it from the previous one):
+[Decision tables](https://github.com/essenius/FitNesseFitSharpFibonacciDemo/wiki/Creating-Decision-Table-Fixtures) and [Script tables](1-Executing-Scripts-using-Script-Tables) are very useful, but they are not good at dealing with multiple results. With Query tables, you can define a set of results that you want to validate. Let’s see it in action. First, we’ll work on the test page again. Add the following to the page (note the empty line at the start - this is a new table so we need to separate it from the previous one):
 
 ```
 

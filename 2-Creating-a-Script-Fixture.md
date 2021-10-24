@@ -1,3 +1,5 @@
+We saw on [Executing Scripts Using Script Tables](1-Executing-Scripts-using-Script-Tables) how to use Script Tables in FitNesse. On this page, we will show how to create a fixture fo it.
+
 Create a new solution with a C# .NET 5.0 class library named `GameManagementFixtures`. Since the script was called player management driver, we need to call the fixture `PlayerManagementDriver`. So, for starters, we will create a class `PlayerManagementDriver` with method `AddPlayerWithSkill`. 
 
 ```c#
