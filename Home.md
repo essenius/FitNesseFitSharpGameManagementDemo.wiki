@@ -7,7 +7,7 @@ That is why I started this repo - I wanted to show with relatively simple exampl
 
 If you have any questions, feedback or suggestions please [open an issue in this repo](../issues).
 
-It is assumed that you have already setup FitNesse with FitSharp as described in the [readme](..), excluding the fixtures and test pages. This tutorial will incrementally build up the code (fixtures and test cases) that you can find in the repo.
+It is assumed that you have already setup FitNesse with FitSharp as described in the [readme](..), excluding the fixtures and test pages. This tutorial will incrementally build up the code (fixtures and test cases) that you can find in the repo. So should you get stuck somewhere, you can always have a look at the final code to see if that can clear up things.
 
 ## Setting the Scene – Creating a Player Management Subsystem
 Let’s assume we are working on a player management subsystem for a game. We need to be able to record player names and their skill levels in the game. We need functions to add players, remove players, change their skill levels, and get an overview of all players with a certain level. We also want to know the total number of players.
