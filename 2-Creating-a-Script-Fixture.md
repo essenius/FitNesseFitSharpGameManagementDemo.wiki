@@ -1,6 +1,6 @@
-We saw on [Executing Scripts Using Script Tables](1-Executing-Scripts-using-Script-Tables) how to use Script Tables in FitNesse. On this page, we will show how to create a fixture fo it.
+We saw on [Executing Scripts Using Script Tables](1-Executing-Scripts-using-Script-Tables) how to use Script Tables in FitNesse. On this page, we will show how to create a fixture for it. We'll assume you have set up your own fixture as explained in the [readme](..).
 
-Create a new solution with a C# .NET 5.0 class library named `GameManagementFixtures`. Since the script was called player management driver, we need to call the fixture `PlayerManagementDriver`. So, for starters, we will create a class `PlayerManagementDriver` with method `AddPlayerWithSkill`. 
+We are going to add a fixture to the class library named `GameManagementFixtures`. Since the script was called player management driver, we need to call the fixture `PlayerManagementDriver`. So, we will create a class `PlayerManagementDriver` with method `AddPlayerWithSkill`. 
 
 ```c#
 using System.Collections.Generic;
@@ -33,8 +33,8 @@ To make sure that FitNesse can find the fixture assembly, create a file `config.
 
 If you have FitNesse running, stop it by pressing Ctrl-C in its command window. Then change the current directory to the build output folder of the C# solution, and restart FitNesse:
 ```
-cd /D C:\Data\FitNesseDemo\GameManagement\GameManagementFixtures\bin\debug\net5.0
-java -jar c:\Apps\FitNesse\fitnesse-standalone.jar -d C:\Data\FitNesseDemo
+cd /D %LOCALAPPDATA%\FitNesse\GameManagement\GameManagementFixtures\bin\release\net5.0
+java -jar c:\Apps\FitNesse\fitnesse-standalone.jar -d %LOCALAPPDATA%\FitNesse
 ```
 Run the test by entering http://localhost:8080/GameManagementTest?test in a browser. If all goes well, you will see the following as the first few lines:
 ![First test run](images/ScriptRun1.png "First test run with Script table")
@@ -50,10 +50,10 @@ After building, this is what the test result should look like now:
 
 Good – so we have the right fixture structure in place now. Not all assertions are right yet, but that makes sense – we didn’t build the system yet. But at least we know in enough detail what it should be capable of doing. 
 
-##	The Player Management Subsystem
+## The Player Management Subsystem
 We do a quick design session for the player management subsystem. The player list looks like a collection. However, it would make more sense to take a collection that doesn’t allow duplicates. A HashSet seems a good fit. We will base it on a Player object.
 
-Let’s first make a class that represents a player. Create a new project `GameManagement` with a class called `Player` in it. Besides the obvious Name and Level properties, we also redefine the `Equals()` method –we define two Player objects as being equal if they have the same name. Further we redefine `GetHashCode()` to make sure that we create a hash based on the unique property (name). 
+Let’s first make a class that represents a player. In the project `GameManagement`, we create a class called `Player`. Besides the obvious `Name` and `Level` properties, we also redefine the `Equals()` method: we define two Player objects as being equal if they have the same name. Further we redefine `GetHashCode()` to make sure that we create a hash based on the unique property (name). 
 ```c#
 namespace GameManagement
 {
