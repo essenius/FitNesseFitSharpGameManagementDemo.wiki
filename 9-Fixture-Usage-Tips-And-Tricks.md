@@ -81,7 +81,7 @@ There are also `Push Fixture` and `Pop Fixture` functions. These allow you to te
 This example also shows the use of the command `Start`, which allows you to start a new script fixture instance during execution of a script table, and switch to its context.
 
 ## Fixture Assembly and Namespace Specification on Test Pages
-So far in this book we have used FitSharp’s concept of a suite configuration file to specify fixture assemblies and name spaces, as that is the preferred way. An alternative to that is using !path statements to specify assemblies, and Import tables for name spaces. 
+This repo uses FitSharp’s concept of a [suite configuration file])(../blob/master/GameManagement/GameManagementFixtures/config.xml) to specify fixture assemblies and name spaces, as that is the preferred way. An alternative to that is using !path statements to specify assemblies, and Import tables for name spaces. 
 To make that work, the `COMMAND_PATTERN` variable needs `%p` at the end:
 
 ```
@@ -94,9 +94,9 @@ So let's take the section:
   <ApplicationUnderTest>
     <AddAssembly>GameManagementFixtures.dll</AddAssembly>
     <AddNamespace>GameManagementFixtures</AddNamespace>
-  </ApplicationUnderTest>For the fixture in this chapter, the alternative specification would be:
+  </ApplicationUnderTest>
 ```
-You could replace that on a test page by:
+You could delete that section, and replace it on a test page by:
 ```
 !path "GameManagementFixtures.dll"
 
@@ -104,4 +104,4 @@ You could replace that on a test page by:
 |GameManagementFixtures|
 ```
 
-Usually it is cleaner to hide the imoplementation specifics in configuration files, but it is a good tool to have in the toolbox.
+Usually it is cleaner to hide the imoplementation specifics in configuration files, but it is a good tool to have in the toolbox, for example if there are assemblies that you only want to use on certain test pages of a suite, of which the API conflicts with other assemblies.
