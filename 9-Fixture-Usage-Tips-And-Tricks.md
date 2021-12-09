@@ -105,3 +105,6 @@ You could delete that section, and replace it on a test page by:
 ```
 
 Usually it is cleaner to hide the imoplementation specifics in configuration files, but it is a good tool to have in the toolbox, for example if there are assemblies that you only want to use on certain test pages of a suite, of which the API conflicts with other assemblies.
+
+Note that if you use this mechanism and you refer to an assembly that doesn't exist, you will not see error messages (like when you use the configuration file) but you will see that tests do not get run. Here is an example of the FitNesseDemo showing that:
+![Test Not Run](images/TestNotRun.png)
