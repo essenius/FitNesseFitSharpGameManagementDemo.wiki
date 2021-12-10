@@ -20,4 +20,4 @@ Acceptance tests are where FitNesse comes in, so we will focus on the ATDD cycle
 
 We will start by showing the [Script Table in action](1-Executing-Scripts-using-Script-Tables).
 
-[Acceptance Testing Wiki](https://github.com/essenius/AcceptanceTesting/wiki)
+[Acceptance Testing Wiki](../../AcceptanceTesting/wiki)
