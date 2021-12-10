@@ -2,6 +2,8 @@
 
 It is assumed that you have already setup FitNesse with FitSharp as described in the [readme](..), excluding the fixtures and test pages. This tutorial will incrementally build up the code (fixtures and test cases) that you can find in the repo. So should you get stuck somewhere, you can always have a look at the final code to see if that can clear up things.
 
+I wanted to show with relatively simple examples how FitNesse can be used in acceptance test driven development as it was supposed to be used. And I created this tutorial because this is the sort of thing I was looking for when I started to learn it.
+
 If you have any questions, feedback or suggestions please [open an issue in this repo](../issues).
 
 ## Setting the Scene – Creating a Player Management Subsystem
